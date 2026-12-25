@@ -45,6 +45,7 @@ footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-
 <h2>Bitstream demo</h2>
 <input id="bits" value="11001100000000011000000000000000" size="50">
 <button onclick="run()">ingest</button><pre id="out"></pre>
+<p class="tag">This page re-implements dilation (width 1), markers and the window in JavaScript. It does not compute the sketch; use the CLI for that (<code>fsvm-kernel bits --text hi</code>).</p>
 <script>
 function run(){const b=document.getElementById('bits').value;let r=0,z=0,last=0,m=[],w=0;for(const c of b){const X=c==='1'?1:0;if(X&&last)r++;if(X)z=0;else{z++;if(z>=8&&(z&(z-1))===0)m.push(z);}last=X;w=((w<<1)|X)&63;}document.getElementById('out').textContent='R='+r+' zeroRun='+z+' markers='+JSON.stringify(m)+' W='+w+'\n[bagua:zhen:100:4:policy-boundary:act]'.repeat(0)+' DILATE -> zhen ☳ | MARKER -> li ☲';}
 </script>
