@@ -1,5 +1,7 @@
 # fsvm-kernel
 
+![banner](assets/banner.png)
+
 
 **The FSVM kernel model as a small deterministic Go library.**
 
